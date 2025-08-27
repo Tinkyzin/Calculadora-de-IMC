@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupom de Desconto</title>
+  <link rel="stylesheet" href="teste.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Calculadora de IMC</h1>
+      <p>Digite o seu peso e alura para calcular.</p>
+    </header>
+
+    <form class="form-cadastro">
+      <label for="peso">Peso:</label>
+      <input type="number" id="peso" name="peso" required>
+
+      <label for="altura">Altura:</label>
+      <input type="number" id="altura" name="altura" required>
+
+      <button type="button" onclick="calcularIMC()">Calular IMC</button>
+      <p id= "resultadoTela"></p>
+    </form>
+  </div>
+  
+
+  <script>
+    function calcularIMC(){
+      let peso = Number(document.getElementById("peso").value);
+      let altura = Number(document.getElementById("altura").value);
+      let resultado = "";
+      if (peso <= 0 || altura <= 0 ){
+          document.getElementById("resultadoTela").innerText = "Valores inválidos";
+      }
+      let imc = peso / (altura*altura);
+      let categoria = "";
+
+      if (imc <18.5){
+        categoria = "abaixo do peso";
+      }else if (imc <24.9){
+        categoria = "Peso normal";
+      }else if (imc<29.9){
+        categoria = "Sobrepeso";
+      }else{
+        categoria = "Obesidade";
+      }
+      document.getElementById("resultadoTela").innerText = `IMC:  ${imc.toFixed(1)}  -  Categoria: ${categoria}`;
+    }
+  </script>
+</body>
+</html>
